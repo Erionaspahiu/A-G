@@ -1,0 +1,139 @@
+:root{
+  --mjedra:#4a1626;      /* dark raspberry / chocolate */
+  --cokollata:#34121a;
+  --shampanja:#eadfd5;
+  --letra:#fbf6ee;
+  --teksti:#4b2029;
+  --kol:min(100vw,520px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cokollata);-webkit-text-size-adjust:100%}
+body{font:400 15px/1.75 Montserrat,system-ui,sans-serif;color:var(--teksti);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.mbyllur{overflow:hidden;height:100vh;height:100dvh}
+img,svg{display:block}
+.kolona{position:relative;width:var(--kol);margin:0 auto;background:var(--letra);min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.35)}
+h1,h2,h3{font-weight:400}
+h2{font:400 clamp(38px,calc(var(--kol)*.112),54px)/1.08 'Instrument Serif',Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+section,footer{position:relative;text-align:center}
+section p{text-wrap:pretty}
+
+/* ── Zarfi ── */
+#zarfi{position:fixed;z-index:20;top:0;left:50%;width:var(--kol);height:100vh;height:100lvh;margin-left:calc(var(--kol)/-2);cursor:pointer;overflow:hidden;outline:none;-webkit-tap-highlight-color:transparent}
+#zarfi:not(.gati){background:var(--shampanja)}
+#letra{position:absolute;inset:0;width:100%;height:100%}
+.prek{position:absolute;left:0;right:0;bottom:11%;width:max-content;margin:auto;padding:7px 22px 8px;border-radius:99px;background:rgba(251,246,238,.86);font:400 19px/1.3 'Instrument Serif',serif;letter-spacing:.02em;color:var(--mjedra);animation:pulso 2.6s ease-in-out infinite;transition:opacity .3s}
+#zarfi:focus-visible .prek{outline:2px solid var(--mjedra);outline-offset:3px}
+.hapet .prek{opacity:0!important;animation:none}
+@keyframes pulso{50%{opacity:.55}}
+
+/* ── Hero ── */
+.hero{position:relative;height:100vh;height:100svh;min-height:calc(var(--kol)*1.62);max-height:calc(var(--kol)*2.1);overflow:hidden;text-align:center;background:var(--letra)}
+.korniza{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 9px rgba(74,22,38,.22))}
+.hero-teksti{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4% 15% 5%}
+.sy{font:400 clamp(17px,calc(var(--kol)*.048),23px)/1.3 'Instrument Serif',serif}
+h1{font-family:'Pinyon Script',cursive;color:var(--mjedra);line-height:1;margin:.12em 0 .1em;font-size:calc(var(--kol)*.148)}
+h1 span{display:block;padding:.06em 0}
+h1 i{display:block;font-style:normal;font-size:.5em;line-height:.9}
+.data{font:400 clamp(19px,calc(var(--kol)*.054),27px)/1 'Instrument Serif',serif;letter-spacing:.04em;margin-top:4px}
+.ginkgo{width:calc(var(--kol)*.4);margin:5% 0 3%}
+.vendi{font:400 clamp(25px,calc(var(--kol)*.07),35px)/1.1 'Instrument Serif',serif}
+.qyteti{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.hero-teksti>*{opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease}
+.hapur .hero-teksti>*{opacity:1;transform:none}
+.hapur .hero-teksti>:nth-child(2){transition-delay:.25s}
+.hapur .hero-teksti>:nth-child(3){transition-delay:.6s}
+.hapur .hero-teksti>:nth-child(4){transition-delay:.85s}
+.hapur .hero-teksti>:nth-child(n+5){transition-delay:1.15s}
+#perlat{position:absolute;inset:0;pointer-events:none}
+#perlat i{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#f6ebe1 34%,#d9c5b6 72%,#b79d8e);box-shadow:3px 5px 6px rgba(74,32,41,.28)}
+
+/* ── Mesazhi ── */
+.mesazhi{padding:72px 34px 84px}
+.mesazhi h2{font-size:calc(var(--kol)*.094);white-space:nowrap}
+.mesazhi p{max-width:370px;margin:20px auto 0}
+.mesazhi .emrat{margin-top:34px;font:400 clamp(25px,calc(var(--kol)*.072),35px)/1.25 'Instrument Serif',serif;color:var(--mjedra)}
+.emrat i,.shkrim i{display:block;font:400 .95em/1.1 'Pinyon Script',cursive}
+
+/* ── Seksionet e errëta me dantellë ── */
+.erret{overflow:hidden;color:#f6ebe0;background-color:var(--mjedra);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.dantella{aspect-ratio:1080/400;background:url(assets/dantella.webp) center/100% 100%;filter:drop-shadow(0 5px 6px rgba(20,3,8,.5))}
+.poshte{transform:scaleY(-1);filter:drop-shadow(0 -4px 6px rgba(20,3,8,.5))}
+.fjongo{position:relative;width:90%;margin:20px auto 26px}
+.fjongo>svg{width:100%;overflow:visible;fill:none;stroke:#f0dfd0;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.nyja{fill:var(--mjedra)}
+.fjongo>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.numrat{display:grid;grid-template-columns:repeat(4,1fr);width:76%;margin-top:14px}
+.numrat p{font-size:clamp(10.5px,calc(var(--kol)*.027),12.5px);line-height:1.5}
+.numrat b{display:block;font:400 clamp(32px,calc(var(--kol)*.096),48px)/1.1 'Instrument Serif',serif;font-variant-numeric:tabular-nums}
+
+/* ── Programi ── */
+.programi{padding:0 0 40px}
+.perla-varg{width:100%;margin-bottom:44px}
+ol{list-style:none;width:88%;margin:38px auto 0}
+li{position:relative;display:grid;grid-template-columns:44px 62px 1fr;gap:0 14px;text-align:left;padding:0 0 38px;align-items:start}
+li>svg{width:44px;height:44px;margin-top:-6px;fill:none;stroke:#8d5a5c;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+li time{font:400 27px/1.15 'Instrument Serif',serif;text-align:right}
+li>div{position:relative;padding-left:24px}
+li>div::before{content:"";position:absolute;left:2px;top:22px;bottom:-32px;width:1px;background:#c9a89c}
+li:last-child>div::before{display:none}
+li>div::after{content:"";position:absolute;left:-3px;top:9px;width:11px;height:10px;background:var(--mjedra);clip-path:path('M5.5 10C2 7 0 5.2 0 3 0 1.2 1.3 0 2.9 0 4 0 5 .7 5.5 1.7 6 .7 7 0 8.1 0 9.7 0 11 1.2 11 3 11 5.2 9 7 5.5 10Z')}
+h3{font:400 23px/1.3 'Instrument Serif',serif}
+li p{font-size:14px;line-height:1.6;margin-top:2px}
+.torta{width:94%;margin:6px auto 0}
+
+/* ── Lokacioni ── */
+.lokacioni{padding:56px 30px 84px}
+.shkrim{font:400 calc(var(--kol)*.128)/1.15 'Pinyon Script',cursive;color:var(--mjedra);margin-top:8px}
+.lokacioni .qyteti{margin:4px 0 18px}
+.ovali{position:relative;width:min(84%,400px);margin:34px auto 38px}
+.ovali img{position:relative;width:100%;filter:drop-shadow(0 8px 12px rgba(74,32,41,.2))}
+.ovali .salla{position:absolute;left:13.5%;top:11%;width:73%;height:78%;object-fit:cover;border-radius:50%;background:var(--letra);filter:none}
+.buton{display:inline-block;padding:13px 38px;border:1px solid var(--mjedra);border-radius:99px;color:var(--mjedra);text-decoration:none;font:400 20px/1.3 'Instrument Serif',serif;transition:background .25s,color .25s}
+.buton:hover,.buton:active{background:var(--mjedra);color:#fbf6ee}
+.buton:focus-visible,#zeri:focus-visible{outline:2px solid var(--mjedra);outline-offset:3px}
+
+/* ── Për të rritur ── */
+.brenda{padding:38px 36px 48px}
+.brenda p{max-width:360px;margin:20px auto 0}
+
+/* ── Dress code (sipas dresscode.png) ── */
+.dress{background:#e9e2db;color:var(--mjedra);padding:84px 38px 96px}
+.cepi{position:absolute;width:37%;fill:none;stroke:var(--mjedra);stroke-width:2.2}
+.cepi.a{left:18px;top:20px}.cepi.b{right:18px;top:20px;transform:scaleX(-1)}
+.cepi.c{left:18px;bottom:20px;transform:scaleY(-1)}.cepi.d{right:18px;bottom:20px;transform:scale(-1)}
+.kaligrafi{font:400 calc(var(--kol)*.135)/1.1 'Pinyon Script',cursive;letter-spacing:0;text-shadow:1.5px 1.5px 0 rgba(74,22,38,.28)}
+.vija{width:56%;margin:8px auto 14px;fill:none;stroke:currentColor;stroke-width:.9}
+.vija.gjere{width:78%;margin:34px auto 0}
+.plot{fill:currentColor;stroke:none}
+.stili{font-size:17px;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
+.veshjet{display:flex;align-items:center;justify-content:center;gap:24px;margin:22px 0 26px}
+.veshjet img{height:150px}
+.veshjet svg{height:120px;fill:none;stroke:currentColor;stroke-width:.9}
+.bardha{font-size:16px;font-weight:600;text-transform:uppercase;line-height:1.6;margin-bottom:24px}
+.kapitale{text-transform:uppercase;font-size:13.5px;line-height:1.75;max-width:390px;margin:auto}
+
+.konfirmimi{margin-top:36px}
+.konfirmimi>p{max-width:320px;margin:14px auto 0}
+.konfirmimi b{font-weight:600}
+.konfirmimi img{width:76px;margin:20px auto 0}
+.numri span{display:block;font:400 21px/1.3 'Instrument Serif',serif}
+.numri a{display:inline-block;padding:4px 8px;color:inherit;text-decoration:none;font-size:18px;font-weight:500;white-space:nowrap}
+.numri a:focus-visible{outline:2px solid currentColor}
+
+/* ── Fundi ── */
+.fundi .brenda{padding:44px 24px 110px}
+.fundi .brenda p:first-child{font:400 26px/1.3 'Instrument Serif',serif}
+.fundi .me{margin-top:30px}
+.fundi .shkrim{color:#f6ebe0;margin-top:6px}
+.fundi .shkrim i{font-size:.5em}
+
+/* ── Zëri ── */
+#zeri{position:fixed;z-index:10;bottom:calc(18px + env(safe-area-inset-bottom));right:calc((100vw - var(--kol))/2 + 16px);width:48px;height:48px;border:0;border-radius:50%;background:#fbf6ee;box-shadow:0 4px 16px rgba(52,18,26,.28);cursor:pointer;display:grid;place-items:center}
+#zeri[hidden]{display:none}
+#zeri svg{width:24px;fill:none;stroke:var(--mjedra);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#zeri .pa,#zeri[aria-pressed=false] .valet{display:none}
+#zeri[aria-pressed=false] .pa{display:block}
+
+.js .shfaq{opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s ease}
+.js .shfaq.po{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
