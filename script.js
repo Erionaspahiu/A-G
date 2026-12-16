@@ -245,3 +245,16 @@ numero(); setInterval(numero, 1000);
 /* ── Shfaqja gjatë lëvizjes ── */
 const vezhgo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('po'); vezhgo.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.shfaq').forEach(e => vezhgo.observe(e));
+
+/* ── Shpërndarja: hap menynë e telefonit me të gjitha aplikacionet ── */
+$('#shpernda').onclick = async () => {
+  const url = location.origin === 'null' || location.protocol === 'file:' ? location.href : location.origin + location.pathname;
+  const teksti = $('#shpernda span'), fillimi = 'Shpërndaje ftesën';
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Arëbresha & Gjelar', text: 'Ftesë për dasmën e Arëbreshës dhe Gjelarit · 03.04.2027', url }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  // pa meny shpërndarjeje (p.sh. disa kompjuterë): kopjohet linku
+  try { await navigator.clipboard.writeText(url); teksti.textContent = 'Linku u kopjua'; setTimeout(() => teksti.textContent = fillimi, 2500); }
+  catch { prompt('Kopjoje linkun:', url); }
+};
