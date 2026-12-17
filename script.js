@@ -258,3 +258,7 @@ $('#shpernda').onclick = async () => {
   try { await navigator.clipboard.writeText(url); teksti.textContent = 'Linku u kopjua'; setTimeout(() => teksti.textContent = fillimi, 2500); }
   catch { prompt('Kopjoje linkun:', url); }
 };
+
+/* ── Shigjetat: kalo te pjesa tjetër ── */
+document.querySelectorAll('.shigjeta').forEach(b => b.onclick = () =>
+  b.closest('header,section').nextElementSibling.scrollIntoView({ behavior: qete ? 'auto' : 'smooth' }));

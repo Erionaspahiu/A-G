@@ -47,8 +47,22 @@ h1 i{display:block;font-style:normal;font-size:.5em;line-height:.9}
 #perlat{position:absolute;inset:0;pointer-events:none}
 #perlat i{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#f6ebe1 34%,#d9c5b6 72%,#b79d8e);box-shadow:3px 5px 6px rgba(74,32,41,.28)}
 
+/* ── Shigjetat poshtë ── */
+.shigjeta{display:block;border:0;background:none;color:var(--mjedra);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shigjeta svg{width:26px;margin:0 auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:zbrit 1.8s ease-in-out infinite}
+.shigjeta path:first-child{opacity:.45}
+.shigjeta:focus-visible{outline:2px solid var(--mjedra);outline-offset:2px;border-radius:8px}
+.hero .shigjeta{position:absolute;left:50%;bottom:8.5%;transform:translateX(-50%);padding:6px 12px;opacity:0;transition:opacity 1s ease 2s}
+.hapur .hero .shigjeta{opacity:1}
+.hero .shigjeta span{display:block;margin-bottom:5px;font:400 18px/1.2 'Instrument Serif',serif;white-space:nowrap}
+.vogel{margin:30px auto 0;padding:11px 16px}
+.vogel svg{width:22px}
+.dress .vogel{position:absolute;left:50%;bottom:8px;margin:0;transform:translateX(-50%)}
+@media (max-aspect-ratio:1/1) and (min-aspect-ratio:57/100){.hero .shigjeta span{display:none}}
+@keyframes zbrit{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+
 /* ── Mesazhi ── */
-.mesazhi{padding:72px 34px 84px}
+.mesazhi{padding:72px 34px 34px}
 .mesazhi h2{font-size:calc(var(--kol)*.094);white-space:nowrap}
 .mesazhi p{max-width:370px;margin:20px auto 0}
 .mesazhi .emrat{margin-top:34px;font:400 clamp(25px,calc(var(--kol)*.072),35px)/1.25 'Instrument Serif',serif;color:var(--mjedra)}
@@ -67,7 +81,7 @@ h1 i{display:block;font-style:normal;font-size:.5em;line-height:.9}
 .numrat b{display:block;font:400 clamp(32px,calc(var(--kol)*.096),48px)/1.1 'Instrument Serif',serif;font-variant-numeric:tabular-nums}
 
 /* ── Programi ── */
-.programi{padding:0 0 40px}
+.programi{padding:0 0 10px}
 .perla-varg{width:100%;margin-bottom:44px}
 ol{list-style:none;width:88%;margin:38px auto 0}
 li{position:relative;display:grid;grid-template-columns:44px 62px 1fr;gap:0 14px;text-align:left;padding:0 0 38px;align-items:start}
@@ -82,7 +96,7 @@ li p{font-size:14px;line-height:1.6;margin-top:2px}
 .torta{width:94%;margin:6px auto 0}
 
 /* ── Lokacioni ── */
-.lokacioni{padding:56px 30px 84px}
+.lokacioni{padding:56px 30px 34px}
 .shkrim{font:400 calc(var(--kol)*.128)/1.15 'Pinyon Script',cursive;color:var(--mjedra);margin-top:8px}
 .lokacioni .qyteti{margin:4px 0 18px}
 .ovali{position:relative;width:min(84%,400px);margin:34px auto 38px}
