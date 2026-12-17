@@ -260,5 +260,14 @@ $('#shpernda').onclick = async () => {
 };
 
 /* ── Shigjetat: kalo te pjesa tjetër ── */
-document.querySelectorAll('.shigjeta').forEach(b => b.onclick = () =>
-  b.closest('header,section').nextElementSibling.scrollIntoView({ behavior: qete ? 'auto' : 'smooth' }));
+const pjeset = [...document.querySelectorAll('#ftesa > *')], ndjek = $('#ndjek');
+document.querySelectorAll('.shigjeta').forEach(b => b.onclick = () => {
+  const tjetra = b === ndjek ? pjeset.find(p => p.getBoundingClientRect().top > 40) : b.closest('header,section').nextElementSibling;
+  if (tjetra) tjetra.scrollIntoView({ behavior: qete ? 'auto' : 'smooth' });
+});
+// shigjeta anash e ndjek mysafirin deri te fundi i ftesës
+const shikoNdjek = () => {
+  const fundi = pjeset[pjeset.length - 1].getBoundingClientRect().top;
+  ndjek.classList.toggle('duket', scrollY > innerHeight * .35 && fundi > innerHeight * .6);
+};
+addEventListener('scroll', shikoNdjek, { passive: true }); addEventListener('resize', shikoNdjek);

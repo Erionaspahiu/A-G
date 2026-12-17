@@ -48,18 +48,23 @@ h1 i{display:block;font-style:normal;font-size:.5em;line-height:.9}
 #perlat i{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#f6ebe1 34%,#d9c5b6 72%,#b79d8e);box-shadow:3px 5px 6px rgba(74,32,41,.28)}
 
 /* ── Shigjetat poshtë ── */
-.shigjeta{display:block;border:0;background:none;color:var(--mjedra);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.shigjeta svg{width:26px;margin:0 auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:zbrit 1.8s ease-in-out infinite}
-.shigjeta path:first-child{opacity:.45}
-.shigjeta:focus-visible{outline:2px solid var(--mjedra);outline-offset:2px;border-radius:8px}
-.hero .shigjeta{position:absolute;left:50%;bottom:8.5%;transform:translateX(-50%);padding:6px 12px;opacity:0;transition:opacity 1s ease 2s}
+.shigjeta{display:grid;place-items:center;border:1.5px solid #f6ebe0;border-radius:99px;background:var(--mjedra);color:#fbf6ee;cursor:pointer;box-shadow:0 5px 16px rgba(52,18,26,.38);-webkit-tap-highlight-color:transparent}
+.shigjeta svg,.anash svg{width:22px;overflow:visible;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:zbrit 1.3s ease-in-out infinite}
+.shigjeta path:first-child,.anash path:first-child{opacity:.55}
+.shigjeta:focus-visible{outline:2px solid var(--mjedra);outline-offset:3px}
+.hero .shigjeta{position:absolute;left:50%;bottom:3.5%;bottom:calc(3.5% + max(0px,var(--kol)*1.62 - 100svh));transform:translateX(-50%);display:flex;align-items:center;gap:13px;padding:11px 22px 12px 24px;opacity:0;transition:opacity .8s ease 1.4s}
+.hero .shigjeta span{font:400 21px/1.2 'Instrument Serif',serif;white-space:nowrap}
 .hapur .hero .shigjeta{opacity:1}
-.hero .shigjeta span{display:block;margin-bottom:5px;font:400 18px/1.2 'Instrument Serif',serif;white-space:nowrap}
-.vogel{margin:30px auto 0;padding:11px 16px}
-.vogel svg{width:22px}
-.dress .vogel{position:absolute;left:50%;bottom:8px;margin:0;transform:translateX(-50%)}
-@media (max-aspect-ratio:1/1) and (min-aspect-ratio:57/100){.hero .shigjeta span{display:none}}
-@keyframes zbrit{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+.hapur .hero .shigjeta::after,#ndjek::after{content:"";position:absolute;inset:-2px;border-radius:99px;border:2px solid var(--mjedra);animation:vala 2s ease-out infinite;pointer-events:none}
+.anash{position:absolute;bottom:25%;width:42px;height:58px;display:grid;place-items:center;border-radius:99px;background:var(--mjedra);border:1.5px solid #f6ebe0;color:#fbf6ee;box-shadow:0 5px 14px rgba(52,18,26,.35);pointer-events:none;opacity:0;transition:opacity .8s ease 1.7s}
+.anash.majtas{left:10px}.anash.djathtas{right:10px}
+.hapur .anash{opacity:1}
+.vogel{width:54px;height:54px;margin:30px auto 0}
+.dress .vogel{position:absolute;left:50%;bottom:6px;margin:0;transform:translateX(-50%)}
+#ndjek{position:fixed;z-index:10;bottom:calc(18px + env(safe-area-inset-bottom));left:calc((100vw - var(--kol))/2 + 16px);width:54px;height:54px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#ndjek.duket{opacity:1;visibility:visible}
+@keyframes zbrit{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+@keyframes vala{from{transform:scale(1);opacity:.7}to{transform:scale(1.22,1.4);opacity:0}}
 
 /* ── Mesazhi ── */
 .mesazhi{padding:72px 34px 34px}
