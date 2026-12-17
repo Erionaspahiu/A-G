@@ -1,5 +1,5 @@
 /* ── Cilësimet ── */
-const DASMA = new Date('2027-04-03T18:00:00+02:00');
+const DASMA = new Date('2027-04-03T18:30:00+02:00');
 
 const $ = s => document.querySelector(s);
 const body = document.body, zarfi = $('#zarfi'), ftesa = $('#ftesa');
